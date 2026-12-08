@@ -45,7 +45,7 @@ def print_header(text: str):
 def check_python():
     """Проверяет, что .venv существует и Python в нём работает."""
     if not VENV_PYTHON.exists():
-        print(f"❌ Не найден Python в .venv: {VENV_PYTHON}")
+        print(f" Не найден Python в .venv: {VENV_PYTHON}")
         print("   Убедитесь, что виртуальное окружение создано.")
         sys.exit(1)
 
@@ -53,7 +53,7 @@ def check_python():
         [str(VENV_PYTHON), "--version"],
         capture_output=True, text=True
     )
-    print(f"✅ Python: {result.stdout.strip()}")
+    print(f" Python: {result.stdout.strip()}")
     print(f"   Путь: {VENV_PYTHON}")
 
 
@@ -61,7 +61,7 @@ def check_scripts():
     """Проверяет, что все скрипты пайплайна на месте."""
     print(f"\n📂 Папка со скриптами: {SCRIPTS_DIR}")
     if not SCRIPTS_DIR.exists():
-        print(f"❌ Папка не найдена: {SCRIPTS_DIR}")
+        print(f" Папка не найдена: {SCRIPTS_DIR}")
         print("   Создайте папку 'scripts' и положите туда три скрипта.")
         sys.exit(1)
 
@@ -69,9 +69,9 @@ def check_scripts():
     for script_name, _ in SCRIPTS:
         p = SCRIPTS_DIR / script_name
         if p.exists():
-            print(f"   ✅ {script_name}")
+            print(f"    {script_name}")
         else:
-            print(f"   ❌ {script_name} — НЕ НАЙДЕН")
+            print(f"    {script_name} — НЕ НАЙДЕН")
             all_ok = False
 
     if not all_ok:
@@ -85,12 +85,12 @@ def clean_old_results():
     for d in DIRS_TO_CLEAN:
         if d.exists():
             size_mb = sum(f.stat().st_size for f in d.rglob("*") if f.is_file()) / (1024 ** 2)
-            print(f"🗑️  Удаляю {d.name} ({size_mb:.1f} MB)...")
+            print(f"  Удаляю {d.name} ({size_mb:.1f} MB)...")
             shutil.rmtree(d)
         else:
-            print(f"⏭️  {d.name} не существует — пропуск")
+            print(f"  {d.name} не существует — пропуск")
 
-    print("\n✅ Очистка завершена.")
+    print("\n Очистка завершена.")
 
 
 def run_script(script_name: str, description: str, step: int, total: int):
@@ -100,7 +100,7 @@ def run_script(script_name: str, description: str, step: int, total: int):
 
     script_path = SCRIPTS_DIR / script_name    # ← ИЗМЕНЕНО
     if not script_path.exists():
-        print(f"❌ Скрипт не найден: {script_path}")
+        print(f" Скрипт не найден: {script_path}")
         sys.exit(1)
 
     start = time.time()
@@ -123,11 +123,11 @@ def run_script(script_name: str, description: str, step: int, total: int):
     elapsed = time.time() - start
 
     if process.returncode != 0:
-        print(f"\n❌ Ошибка в {script_name} (код {process.returncode})")
+        print(f"\n Ошибка в {script_name} (код {process.returncode})")
         print(f"   Время: {elapsed:.1f} сек")
         sys.exit(1)
 
-    print(f"\n✅ {script_name} завершён за {elapsed:.1f} сек ({elapsed / 60:.1f} мин)")
+    print(f"\n {script_name} завершён за {elapsed:.1f} сек ({elapsed / 60:.1f} мин)")
 
 
 def check_results():
@@ -149,15 +149,15 @@ def check_results():
     for rel_path, desc in checks:
         p = PROJECT_DIR / rel_path
         if not p.exists():
-            print(f"❌ {desc}: НЕ НАЙДЕНО ({rel_path})")
+            print(f" {desc}: НЕ НАЙДЕНО ({rel_path})")
             all_ok = False
             continue
 
         if p.is_dir():
             n = len(list(p.glob("*")))
-            print(f"✅ {desc}: {n} файлов")
+            print(f" {desc}: {n} файлов")
         else:
-            print(f"✅ {desc}: OK")
+            print(f" {desc}: OK")
 
     # Статистика по train/val
     print("\n📊 Статистика:")
@@ -186,10 +186,10 @@ def check_results():
             print(f"   Пациентов в {split}: {len(patients)}")
 
     if not all_ok:
-        print("\n⚠️  Некоторые проверки не прошли. Проверьте логи выше.")
+        print("\n  Некоторые проверки не прошли. Проверьте логи выше.")
         sys.exit(1)
 
-    print("\n✅ Все проверки пройдены!")
+    print("\n Все проверки пройдены!")
 
 
 def main():
