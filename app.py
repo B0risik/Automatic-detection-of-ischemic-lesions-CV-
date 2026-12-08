@@ -20,7 +20,6 @@ from ultralytics import YOLO
 # ==================== КОНФИГ ====================
 st.set_page_config(
     page_title="Выявление ишемических очагов",
-    page_icon="🧠",
     layout="wide",
 )
 
@@ -105,7 +104,7 @@ def check_dwi_adc_consistency(dwi_slice, adc_slice, mask):
 
 
 # ==================== UI ====================
-st.title("🧠 Автоматическое выявление ишемических очагов на МРТ")
+st.title(" Автоматическое выявление ишемических очагов на МРТ")
 st.markdown(
     """
     Система сопоставляет **DWI** и **ADC** последовательности, находит острые 
@@ -116,7 +115,7 @@ st.markdown(
 )
 
 with st.sidebar:
-    st.header("⚙️ Настройки")
+    st.header(" Настройки")
 
     conf_threshold = st.slider(
         "Порог уверенности модели",
@@ -142,12 +141,12 @@ with st.sidebar:
 
 model = load_model(str(MODEL_PATH))
 if model is None:
-    st.error(f"❌ Модель не найдена: `{MODEL_PATH}`")
+    st.error(f" Модель не найдена: `{MODEL_PATH}`")
     st.stop()
 
-st.success(f"✅ Модель загружена: `{MODEL_PATH.name}`")
+st.success(f" Модель загружена: `{MODEL_PATH.name}`")
 
-st.header("📁 Загрузка исследования")
+st.header(" Загрузка исследования")
 
 input_mode = st.radio(
     "Формат входных данных:",
@@ -217,11 +216,11 @@ if input_mode == "NIfTI (DWI + ADC)" and dwi_data is not None:
         st.header("📊 Результат анализа")
 
         if result.masks is None or len(result.masks) == 0:
-            st.warning("⚠️ Очагов не найдено.")
+            st.warning(" Очагов не найдено.")
             st.info("Попробуйте снизить порог уверенности в настройках слева.")
         else:
             n_lesions = len(result.masks)
-            st.success(f"✅ Найдено очагов: **{n_lesions}**")
+            st.success(f" Найдено очагов: **{n_lesions}**")
 
             annotated = rgb.copy()
             h, w = rgb.shape[:2]
@@ -308,15 +307,15 @@ if input_mode == "NIfTI (DWI + ADC)" and dwi_data is not None:
 
                     if stats['dwi_ratio'] > 1.0 and stats['adc_ratio'] < 1.0:
                         st.success(
-                            "✅ Логика подтверждена: DWI ярче, ADC темнее. "
+                            " Логика подтверждена: DWI ярче, ADC темнее. "
                             "Соответствует острому ишемическому очагу."
                         )
                     else:
                         st.warning(
-                            "⚠️ Логика не подтверждена. Рекомендуется проверка специалистом."
+                            " Логика не подтверждена. Рекомендуется проверка специалистом."
                         )
 
-            st.subheader("📋 Отчёт")
+            st.subheader(" Отчёт")
             st.markdown(f"""
 **Срез:** #{slice_idx}  
 **Модель:** YOLOv8n-seg (ISLES 2022, 250 пациентов)  
@@ -428,7 +427,7 @@ if input_mode == "NIfTI (DWI + ADC)" and dwi_data is not None:
                 lesion_slices.append(i)
                 total_lesions += n_les
                 total_area_px += slice_area
-                status.info(f"🔴 Срез {i}: найдено очагов — {n_les}, площадь — {slice_area} px")
+                status.info(f" Срез {i}: найдено очагов — {n_les}, площадь — {slice_area} px")
 
             if show_animation:
                 annotated_i = rgb_i.copy()
@@ -455,7 +454,7 @@ if input_mode == "NIfTI (DWI + ADC)" and dwi_data is not None:
         animation_slot.empty()
 
         st.success(
-            f"✅ Обработано **{n_slices}** срезов за **{elapsed:.1f} сек**. "
+            f" Обработано **{n_slices}** срезов за **{elapsed:.1f} сек**. "
             f"Найдено очагов: **{total_lesions}** на **{len(lesion_slices)}** срезах."
         )
 
@@ -492,7 +491,7 @@ if input_mode == "NIfTI (DWI + ADC)" and dwi_data is not None:
                 mime="text/csv",
             )
         else:
-            st.info("ℹ️ Очаги не найдены ни на одном срезе.")
+            st.info(" Очаги не найдены ни на одном срезе.")
 
 
 # ==================== АНАЛИЗ PNG ====================
@@ -510,9 +509,9 @@ elif input_mode == "Готовое PNG (2-канальное)" and png_file:
             )[0]
 
         if result.masks is None or len(result.masks) == 0:
-            st.warning("⚠️ Очагов не найдено.")
+            st.warning(" Очагов не найдено.")
         else:
-            st.success(f"✅ Найдено очагов: {len(result.masks)}")
+            st.success(f" Найдено очагов: {len(result.masks)}")
             annotated = rgb.copy()
             for mask in result.masks.data.cpu().numpy():
                 m = cv2.resize(mask, (rgb.shape[1], rgb.shape[0]), interpolation=cv2.INTER_NEAREST) > 0.5
