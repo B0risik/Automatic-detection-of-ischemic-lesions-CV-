@@ -53,7 +53,7 @@ def process_patient(patient_id: str):
     msk_path = find_file(DERIV_DIR, patient_id, "msk")
 
     if not (dwi_path and adc_path and msk_path):
-        print(f"⚠️  Пропуск {patient_id}: не все файлы найдены")
+        print(f"  Пропуск {patient_id}: не все файлы найдены")
         return 0
 
     dwi = nib.load(str(dwi_path)).get_fdata()
